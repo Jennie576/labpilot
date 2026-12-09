@@ -1,0 +1,15 @@
+{
+  "name": "Feature scaling and L2 regularization ablation",
+  "samples": 360,
+  "features": 6,
+  "dataset_seed": 1729,
+  "seeds": [11, 23, 37],
+  "variants": ["baseline", "standardized", "no_regularization"],
+  "epochs": 24,
+  "learning_rate": 0.08,
+  "regularization": 0.03,
+  "max_attempts": 2,
+  "timeout_seconds": 120,
+  "use_worktrees": true,
+  "token_budget": 30000
+}

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LabPilot · 实验工作台</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<aside><div class="brand">◈ LabPilot</div><span class="muted">RESEARCH OPERATIONS</span><nav><a href="#workspace">实验工作台</a><a href="#evidence">结果与证据</a><a href="#agent">研究助手</a></nav><div class="aside-note">从实验计划到可追溯结果<br>本地 CPU · 数据与代码留在本机</div></aside>
+<main id="workspace">
+<header><div><div class="eyebrow">EXPERIMENT WORKSPACE</div><h1>让每一次实验都有据可查。</h1><p>计划、执行、核验与复盘，在同一个工作台完成。</p></div><span class="badge">LOCAL RUNTIME</span></header>
+<section class="auth"><label>访问令牌 <input id="token" type="password" placeholder="粘贴启动终端中的 API token" autocomplete="off"></label><button id="connect">连接工作台</button><span id="connection" class="muted">未连接</span></section>
+<div id="error" role="alert" hidden></div>
+<div class="columns"><section class="panel"><div class="section-title"><h2>实验计划</h2><span class="step">01 / PLAN</span></div>
+<label>课题名称<input id="name" value="特征标准化与正则化消融实验" maxlength="160"></label>
+<label>实验数据<select id="dataset"><option value="">内置合成数据</option></select></label>
+<label>导入数值 CSV（末列 label，取值 0/1）<input id="csv" type="file" accept=".csv"></label>
+<div class="form-grid"><label>训练轮数<input id="epochs" type="number" value="24" min="1" max="300"></label><label>样本数量<input id="samples" type="number" value="360" min="100" max="5000"></label></div>
+<label>随机种子<input id="seeds" value="11, 23, 37"></label>
+<label class="check"><input id="worktrees" type="checkbox" checked> 为实验创建 Git 工作副本</label>
+<p class="hint">固定数据划分，比较基线、标准化和移除正则化三种设置。创建计划后，需要确认才会执行。</p>
+<button id="create" class="primary">＋ 创建实验计划</button>
+</section>
+<section class="panel"><div class="section-title"><h2>最近实验</h2><span class="step">02 / EXECUTE</span></div><div id="runs" class="empty">连接后查看实验记录</div></section></div>
+<section class="panel" id="detail"><div class="section-title"><div><h2 id="run-title">执行详情</h2><span id="run-id" class="muted">选择一个实验</span></div><span id="status" class="badge">IDLE</span></div>
+<div class="actions"><button id="approve">确认计划并执行</button><button id="cancel">取消执行</button><button id="resume">恢复 / 重新核验</button><button id="manifest">下载证据清单</button><button id="schedule">设置每日重复实验</button></div>
+<div class="stats"><div><strong id="completed">—</strong><span>完成步骤</span></div><div><strong id="verified">—</strong><span>核验实验</span></div><div><strong id="tokens">—</strong><span>模型 Token</span></div><div><strong id="goal">—</strong><span>独立验收</span></div></div>
+<div class="table-wrap"><table><thead><tr><th>任务</th><th>状态</th><th>执行次数</th><th>说明</th></tr></thead><tbody id="tasks"></tbody></table></div>
+</section>
+<div class="columns" id="evidence"><section class="panel"><div class="section-title"><h2>结果与产物</h2><span class="step">03 / VERIFY</span></div><div id="artifacts" class="empty">实验完成后查看指标、预测、报告与配置</div></section>
+<section class="panel"><div class="section-title"><h2>执行事件</h2><span class="live">● LIVE</span></div><div id="events" class="event-log">等待实验事件…</div></section></div>
+<section class="panel" id="agent"><div class="section-title"><h2>研究助手</h2><span class="step">04 / REVIEW</span></div><p class="hint">可选功能：配置真实模型后，助手可以读取实验记录、核查证据、加载实验规范。CPU 实验执行不依赖模型。</p><div class="chat-input"><input id="prompt" placeholder="对比三种方法的结果，说明证据与局限"><button id="ask">分析实验</button></div><pre id="answer">选择实验后发起分析。</pre></section>
+<footer>实验结果来自本地合成数据集。不同随机种子共享数据划分，结果不代表论文复现或普遍性能结论。</footer>
+</main><script src="/static/app.js"></script></body></html>
